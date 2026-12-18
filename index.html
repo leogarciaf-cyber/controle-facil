@@ -1,0 +1,957 @@
+
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#172B4D">
+
+<title>Controle Fácil</title>
+
+<style>
+
+:root {
+
+  --navy:#172B4D;
+
+  --bg:#F4F6F8;
+
+  --white:#FFFFFF;
+
+  --green:#15966A;
+
+  --red:#DC5656;
+
+  --gray:#64748B;
+
+  --line:#E5EAF0;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;background:var(--bg);color:#172033;
+
+  font-family:Arial,sans-serif;font-size:15px;
+
+}
+
+header{
+
+  background:var(--navy);color:white;
+
+  padding:25px 20px;border-radius:0 0 22px 22px;
+
+}
+
+.brand{font-size:23px;font-weight:bold}
+
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#ccd5e2}
+
+.balance-label{margin-top:25px;color:#ccd5e2;font-size:13px}
+
+.balance{font-size:35px;font-weight:bold;margin-top:5px}
+
+main{padding:18px 15px 100px;max-width:900px;margin:auto}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.card,.panel{
+
+  background:white;border:1px solid var(--line);
+
+  border-radius:15px;padding:16px;margin-bottom:12px;
+
+}
+
+.stat-label{font-size:12px;color:var(--gray)}
+
+.stat-value{font-size:20px;font-weight:bold;margin-top:8px}
+
+.green{color:var(--green)}
+
+.red{color:var(--red)}
+
+h2{font-size:17px;margin:8px 0 13px}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+
+button{font:inherit;cursor:pointer}
+
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.primary{
+
+  background:var(--navy);color:white;border:0;
+
+  border-radius:11px;padding:13px;font-weight:bold;width:100%;
+
+}
+
+.secondary{
+
+  background:white;color:var(--navy);border:1px solid var(--line);
+
+  border-radius:11px;padding:13px;font-weight:bold;
+
+}
+
+.view{display:none}
+
+.view.active{display:block}
+
+.field{margin:12px 0}
+
+label{display:block;font-size:12px;color:var(--gray);margin-bottom:5px}
+
+input,select{
+
+  width:100%;padding:12px;border:1px solid #dce3eb;
+
+  border-radius:9px;background:white;font-size:15px;
+
+}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.full{grid-column:1/-1}
+
+.activity{
+
+  display:flex;justify-content:space-between;gap:10px;
+
+  padding:13px 0;border-bottom:1px solid var(--line);
+
+}
+
+.activity:last-child{border-bottom:0}
+
+.activity strong{display:block;font-size:13px}
+
+.activity small{font-size:11px;color:var(--gray)}
+
+.amount{font-weight:bold;white-space:nowrap}
+
+.empty{text-align:center;padding:20px;color:var(--gray);font-size:13px}
+
+.notice{
+
+  background:#fff8e8;border:1px solid #f1dfb4;
+
+  color:#73551a;padding:12px;border-radius:11px;
+
+  font-size:12px;margin:12px 0;
+
+}
+
+nav{
+
+  position:fixed;bottom:0;left:0;right:0;
+
+  background:white;border-top:1px solid var(--line);
+
+  display:flex;justify-content:center;
+
+  padding:7px 2px;
+
+}
+
+.navinner{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:700px}
+
+nav button{
+
+  border:0;background:none;color:var(--gray);
+
+  font-size:10px;padding:7px 2px;
+
+}
+
+nav button span{display:block;font-size:20px;margin-bottom:3px}
+
+nav button.active{color:var(--navy);font-weight:bold}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+
+.toolbar button{
+
+  background:white;border:1px solid var(--line);
+
+  border-radius:9px;padding:10px;color:var(--navy);
+
+}
+
+@media(min-width:700px){
+
+  header{margin:18px;border-radius:20px}
+
+  .stats{grid-template-columns:repeat(4,1fr)}
+
+  nav{position:static;background:transparent;border:0}
+
+  .navinner{background:white;border-radius:12px;padding:5px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    Controle Fácil
+
+    <small>GESTÃO FINANCEIRA</small>
+
+  </div>
+
+  <div class="balance-label">Saldo disponível</div>
+
+  <div class="balance" id="balance">R$ 0,00</div>
+
+  <small>Saldo inicial + entradas - saídas</small>
+
+</header>
+
+<main>
+
+<section class="view active" id="home">
+
+  <div class="stats">
+
+    <div class="card">
+
+      <div class="stat-label">Entradas do mês</div>
+
+      <div class="stat-value green" id="incomeMonth">R$ 0,00</div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="stat-label">Saídas do mês</div>
+
+      <div class="stat-value red" id="expenseMonth">R$ 0,00</div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="stat-label">A receber</div>
+
+      <div class="stat-value" id="receivable">R$ 0,00</div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="stat-label">A pagar</div>
+
+      <div class="stat-value" id="payable">R$ 0,00</div>
+
+    </div>
+
+  </div>
+
+  <div class="section-head"><h2>Atalhos rápidos</h2></div>
+
+  <div class="quick">
+
+    <button class="primary" onclick="openView('movements');setType('entrada')">+ Nova entrada</button>
+
+    <button class="secondary" onclick="openView('movements');setType('saida')">- Nova saída</button>
+
+  </div>
+
+  <div class="section-head"><h2>Últimas movimentações</h2></div>
+
+  <div class="panel" id="recent">
+
+    <div class="empty">Nenhuma movimentação registrada.</div>
+
+  </div>
+
+  <div class="notice">
+
+    Os dados desta versão ficam salvos somente neste navegador.
+
+    Faça backups regularmente e teste antes de cadastrar informações reais.
+
+  </div>
+
+</section>
+
+<section class="view" id="movements">
+
+  <div class="panel">
+
+    <h2>Nova movimentação</h2>
+
+    <form id="transactionForm">
+
+      <div class="grid">
+
+        <div class="field">
+
+          <label>Tipo</label>
+
+          <select id="type">
+
+            <option value="entrada">Entrada</option>
+
+            <option value="saida">Saída</option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label>Data</label>
+
+          <input type="date" id="date" required>
+
+        </div>
+
+        <div class="field full">
+
+          <label>Descrição</label>
+
+          <input id="description" placeholder="Ex.: Venda de verduras" required>
+
+        </div>
+
+        <div class="field">
+
+          <label>Valor (R$)</label>
+
+          <input type="number" id="amount" min="0.01" step="0.01" required>
+
+        </div>
+
+        <div class="field">
+
+          <label>Classificação</label>
+
+          <select id="area">
+
+            <option value="comercial">Comercial</option>
+
+            <option value="pessoal">Pessoal</option>
+
+            <option value="misto">Misto</option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label>Categoria</label>
+
+          <select id="category">
+
+            <option>Vendas</option>
+
+            <option>Fornecimento</option>
+
+            <option>Alimentação</option>
+
+            <option>Combustível</option>
+
+            <option>Manutenção</option>
+
+            <option>Moradia</option>
+
+            <option>Outros</option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label>Conta</label>
+
+          <select id="account">
+
+            <option>Dinheiro</option>
+
+            <option>Banco</option>
+
+            <option>Pix</option>
+
+            <option>Outro</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <button class="primary">Salvar movimentação</button>
+
+    </form>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Histórico</h2>
+
+    <div id="history"><div class="empty">Nenhum lançamento.</div></div>
+
+  </div>
+
+</section>
+
+<section class="view" id="accounts">
+
+  <div class="panel">
+
+    <h2>Contas e compromissos</h2>
+
+    <form id="commitmentForm">
+
+      <div class="field">
+
+        <label>Tipo</label>
+
+        <select id="commitType">
+
+          <option value="receber">A receber</option>
+
+          <option value="pagar">A pagar</option>
+
+        </select>
+
+      </div>
+
+      <div class="field">
+
+        <label>Descrição</label>
+
+        <input id="commitDescription" placeholder="Cliente ou fornecedor" required>
+
+      </div>
+
+      <div class="grid">
+
+        <div class="field">
+
+          <label>Valor (R$)</label>
+
+          <input id="commitAmount" type="number" min="0.01" step="0.01" required>
+
+        </div>
+
+        <div class="field">
+
+          <label>Vencimento</label>
+
+          <input id="commitDate" type="date" required>
+
+        </div>
+
+      </div>
+
+      <button class="primary">Cadastrar compromisso</button>
+
+    </form>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Compromissos cadastrados</h2>
+
+    <div id="commitments"><div class="empty">Nenhum compromisso.</div></div>
+
+  </div>
+
+</section>
+
+<section class="view" id="vehicle">
+
+  <div class="panel">
+
+    <h2>Caminhonete</h2>
+
+    <p>Área de controle do veículo.</p>
+
+    <p class="notice">
+
+      Na próxima etapa vamos incluir combustível, quilometragem,
+
+      manutenção, seguro, documentos e divisão entre uso pessoal e comercial.
+
+    </p>
+
+  </div>
+
+</section>
+
+<section class="view" id="reports">
+
+  <div class="panel">
+
+    <h2>Saldo inicial</h2>
+
+    <div class="field">
+
+      <label>Saldo atual em caixa e contas (R$)</label>
+
+      <input type="number" id="openingBalance" step="0.01">
+
+    </div>
+
+    <button class="primary" onclick="saveOpening()">Salvar saldo inicial</button>
+
+    <p class="muted">O saldo inicial não será contado como receita.</p>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Backup dos dados</h2>
+
+    <div class="toolbar">
+
+      <button onclick="backup()">Exportar backup</button>
+
+      <button onclick="document.getElementById('restore').click()">Restaurar backup</button>
+
+      <input type="file" id="restore" accept=".json,application/json" hidden>
+
+    </div>
+
+    <p class="notice">Guarde o arquivo exportado em local seguro. Ele contém informações financeiras.</p>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Resultado por classificação</h2>
+
+    <div id="summary">Ainda não há movimentações.</div>
+
+  </div>
+
+</section>
+
+</main>
+
+<nav>
+
+  <div class="navinner">
+
+    <button class="active" data-page="home" onclick="openView('home')"><span>⌂</span>Início</button>
+
+    <button data-page="movements" onclick="openView('movements')"><span>⇄</span>Movimentos</button>
+
+    <button data-page="accounts" onclick="openView('accounts')"><span>▤</span>Contas</button>
+
+    <button data-page="vehicle" onclick="openView('vehicle')"><span>▰</span>Caminhonete</button>
+
+    <button data-page="reports" onclick="openView('reports')"><span>▥</span>Relatórios</button>
+
+  </div>
+
+</nav>
+
+<script>
+
+const STORAGE_KEY = "controle-facil-v1";
+
+let data = {
+
+  openingBalance: 0,
+
+  transactions: [],
+
+  commitments: []
+
+};
+
+const money = value =>
+
+  Number(value || 0).toLocaleString("pt-BR", {
+
+    style: "currency",
+
+    currency: "BRL"
+
+  });
+
+function localDate() {
+
+  const d = new Date();
+
+  return d.getFullYear() + "-" +
+
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+
+    String(d.getDate()).padStart(2,"0");
+
+}
+
+function loadData() {
+
+  try {
+
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (saved) data = {...data,...saved};
+
+  } catch(error) {
+
+    console.error("Erro ao carregar dados",error);
+
+  }
+
+}
+
+function saveData() {
+
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
+  render();
+
+}
+
+function openView(id) {
+
+  document.querySelectorAll(".view").forEach(el => {
+
+    el.classList.toggle("active",el.id===id);
+
+  });
+
+  document.querySelectorAll("nav button").forEach(el => {
+
+    el.classList.toggle("active",el.dataset.page===id);
+
+  });
+
+  window.scrollTo(0,0);
+
+}
+
+function setType(type) {
+
+  document.getElementById("type").value=type;
+
+}
+
+function escapeHTML(text) {
+
+  return String(text).replace(/[&<>"']/g, char => ({
+
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+
+    '"':"&quot;","'":"&#39;"
+
+  })[char]);
+
+}
+
+function dateBR(date) {
+
+  if (!date) return "";
+
+  return date.split("-").reverse().join("/");
+
+}
+
+function render() {
+
+  const month=localDate().slice(0,7);
+
+  const income=data.transactions.filter(t=>t.type==="entrada");
+
+  const expenses=data.transactions.filter(t=>t.type==="saida");
+
+  const totalIncome=income.reduce((s,t)=>s+t.amount,0);
+
+  const totalExpenses=expenses.reduce((s,t)=>s+t.amount,0);
+
+  document.getElementById("balance").textContent =
+
+    money(data.openingBalance+totalIncome-totalExpenses);
+
+  document.getElementById("incomeMonth").textContent =
+
+    money(income.filter(t=>t.date.startsWith(month))
+
+    .reduce((s,t)=>s+t.amount,0));
+
+  document.getElementById("expenseMonth").textContent =
+
+    money(expenses.filter(t=>t.date.startsWith(month))
+
+    .reduce((s,t)=>s+t.amount,0));
+
+  const rec=data.commitments.filter(c=>c.type==="receber")
+
+    .reduce((s,c)=>s+c.amount,0);
+
+  const pay=data.commitments.filter(c=>c.type==="pagar")
+
+    .reduce((s,c)=>s+c.amount,0);
+
+  document.getElementById("receivable").textContent=money(rec);
+
+  document.getElementById("payable").textContent=money(pay);
+
+  const sorted=[...data.transactions]
+
+    .sort((a,b)=>b.date.localeCompare(a.date));
+
+  const transactionHTML=t=>`
+
+    <div class="activity">
+
+      <div>
+
+        <strong>${escapeHTML(t.description)}</strong>
+
+        <small>${dateBR(t.date)} · ${escapeHTML(t.area)} · ${escapeHTML(t.category)}</small>
+
+      </div>
+
+      <div class="amount ${t.type==="entrada"?"green":"red"}">
+
+        ${t.type==="entrada"?"+":"−"} ${money(t.amount)}
+
+      </div>
+
+    </div>`;
+
+  document.getElementById("recent").innerHTML =
+
+    sorted.slice(0,5).map(transactionHTML).join("") ||
+
+    '<div class="empty">Nenhuma movimentação registrada.</div>';
+
+  document.getElementById("history").innerHTML =
+
+    sorted.map((t,i)=>transactionHTML(t)+
+
+      `<div style="text-align:right;margin-bottom:8px">
+
+      <button onclick="removeTransaction('${t.id}')">Excluir</button></div>`
+
+    ).join("") || '<div class="empty">Nenhum lançamento.</div>';
+
+  document.getElementById("commitments").innerHTML =
+
+    data.commitments.map(c=>`
+
+      <div class="activity">
+
+        <div><strong>${escapeHTML(c.description)}</strong>
+
+        <small>${c.type==="receber"?"A receber":"A pagar"} · ${dateBR(c.date)}</small></div>
+
+        <div class="amount">${money(c.amount)}</div>
+
+      </div>`
+
+    ).join("") || '<div class="empty">Nenhum compromisso.</div>';
+
+  const areas=["comercial","pessoal","misto"];
+
+  document.getElementById("summary").innerHTML =
+
+    areas.map(area=>{
+
+      const result=data.transactions
+
+        .filter(t=>t.area===area)
+
+        .reduce((s,t)=>s+(t.type==="entrada"?t.amount:-t.amount),0);
+
+      return `<div class="activity"><strong>${area}</strong><b>${money(result)}</b></div>`;
+
+    }).join("");
+
+  document.getElementById("openingBalance").value=data.openingBalance;
+
+}
+
+document.getElementById("date").value=localDate();
+
+document.getElementById("transactionForm").addEventListener("submit",event=>{
+
+  event.preventDefault();
+
+  const amount=Math.round(Number(document.getElementById("amount").value)*100)/100;
+
+  if(!Number.isFinite(amount)||amount<=0) return alert("Informe um valor válido.");
+
+  data.transactions.push({
+
+    id:Date.now().toString(),
+
+    type:document.getElementById("type").value,
+
+    date:document.getElementById("date").value,
+
+    description:document.getElementById("description").value.trim(),
+
+    amount,
+
+    area:document.getElementById("area").value,
+
+    category:document.getElementById("category").value,
+
+    account:document.getElementById("account").value
+
+  });
+
+  event.target.reset();
+
+  document.getElementById("date").value=localDate();
+
+  saveData();
+
+});
+
+document.getElementById("commitmentForm").addEventListener("submit",event=>{
+
+  event.preventDefault();
+
+  const amount=Math.round(Number(document.getElementById("commitAmount").value)*100)/100;
+
+  if(!Number.isFinite(amount)||amount<=0) return alert("Informe um valor válido.");
+
+  data.commitments.push({
+
+    id:Date.now().toString(),
+
+    type:document.getElementById("commitType").value,
+
+    description:document.getElementById("commitDescription").value.trim(),
+
+    amount,
+
+    date:document.getElementById("commitDate").value
+
+  });
+
+  event.target.reset();
+
+  saveData();
+
+});
+
+function removeTransaction(id) {
+
+  if(confirm("Excluir esta movimentação?")) {
+
+    data.transactions=data.transactions.filter(t=>t.id!==id);
+
+    saveData();
+
+  }
+
+}
+
+function saveOpening() {
+
+  const amount=Number(document.getElementById("openingBalance").value||0);
+
+  if(!Number.isFinite(amount)) return alert("Saldo inválido.");
+
+  data.openingBalance=Math.round(amount*100)/100;
+
+  saveData();
+
+  alert("Saldo inicial salvo.");
+
+}
+
+function backup() {
+
+  const file=new Blob([JSON.stringify({
+
+    app:"Controle Fácil",
+
+    version:1,
+
+    data
+
+  },null,2)],{type:"application/json"});
+
+  const link=document.createElement("a");
+
+  link.href=URL.createObjectURL(file);
+
+  link.download="controle-facil-backup.json";
+
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+
+}
+
+document.getElementById("restore").addEventListener("change",async event=>{
+
+  const file=event.target.files[0];
+
+  if(!file) return;
+
+  try {
+
+    const backupData=JSON.parse(await file.text());
+
+    if(!backupData.data ||
+
+       !Array.isArray(backupData.data.transactions) ||
+
+       !Array.isArray(backupData.data.commitments)) {
+
+      throw new Error("Arquivo inválido");
+
+    }
+
+    if(confirm("Restaurar backup e substituir os dados atuais?")) {
+
+      data=backupData.data;
+
+      saveData();
+
+      alert("Backup restaurado.");
+
+    }
+
+  } catch(error) {
+
+    alert("Não foi possível restaurar este arquivo.");
+
+  }
+
+  event.target.value="";
+
+});
+
+loadData();
+
+render();
+
+</script>
+
+</body>
+
+</html>
